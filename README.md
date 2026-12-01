@@ -35,9 +35,19 @@ Average execution time over 20 runs (ms):
 
 ## Analysis
 
-**Debug mode.** 
+### Comparison by Kernel
 
-**Release mode.** 
+| Kernel | Debug Mode | Release Mode | Likely Reason |
+|---|---|---|---|
+| **C Kernel** | Slower by a significant margin than x86-64 | Nearly as fast as x86-64 (e.g., 268.90 ms vs. 243.40 ms at 2^28) | In Debug mode, the compiler doesn't optimize, so `sdot` and `i` are reloaded from memory on every pass through the loop. In Release mode, the optimizer keeps them in registers. |
+| **x86-64 Kernel** | Faster than C at every input size | Still slightly faster than C | NASM assembles it exactly as written, so its times barely change between modes. Its loop keeps everything in registers. |
+
+### Comparison by Build Mode
+
+| Build Mode | % Difference (C vs. x86-64) | Faster Kernel | Likely Reason |
+|---|---|---|---|
+| **Debug** | 115.60% – 119.98% | x86-64 (about 4× faster) | The unoptimized C loop moves its variables between memory and registers on every pass. Meanwhile, the x86-64 kernel keeps everything in registers, so it avoids the extra memory accesses that slow down the C kernel.  |
+| **Release** | 1.60% – 9.96% | Almost equal | The optimized C loop becomes nearly identical to the hand-written assembly, and at large n both kernels are limited by how fast data can be read from RAM. The larger gap at 2^28 likely came from the C kernel's slower first runs, since it ran first. |
 
 ## Correctness Check
 
@@ -45,6 +55,7 @@ The result of the x86-64 kernel is compared with the C kernel using a relative t
 
 `|cResult − asmResult| ≤ 1e-6 × |cResult|`
 
+The correctness check uses a relative tolerance of 1e-6, comparing |cResult − asmResult| against 1e-6 × |cResult|, so the allowed difference scales with the size of the result. The use 1e-6 as the value for relative tolerance was recommended by Squassabia (2000) as a fixed absolute tolerance can be too strict for large values and too loose for small ones. 
 
 **Note on 2^28.** Both kernels return sdot = 16,777,216, which is exactly 2^24. This is a limitation of single-precision `float`, which has a 24-bit mantissa. Once the running sum reaches 2^24, adding a product smaller than 1.0 rounds away to nothing, so the sum stops growing. Both kernels hit this limit in the same way, so the results still match.
 
