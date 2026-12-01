@@ -1,0 +1,8 @@
+﻿  Performing Custom Build Tools
+  cDotProduct.c
+  main.c
+  Generating code
+  Previous IPDB not found, fall back to full compilation.
+  All 13 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  Dot Product.vcxproj -> C:\Users\Yuan\Documents\SCHOOL\1ST TERM 2026-2027\LBYARCH\x86-to-C-interface-programming-project\x64\Release\Dot Product.exe

@@ -25,12 +25,12 @@ void run_test(size_t n, int exponent) {
 	float* B = (float*)malloc(n * sizeof(float)); // these are based on variable 'n', where 'n' is a power of 2 (2^20, 2^24, or 2^28) as specified by the user.
 
     // Small values in [0.0, 1.0] keep the sum well within range
-    srand((unsigned int)time(NULL));
-    //srand(99);
+    //srand((unsigned int)time(NULL));
+    srand(99);
     
 	for (size_t i = 0; i < n; i++) { //generates random values for the two arrays A and B where the value is a float in the range [0.0, 1.0]. 
-        A[i] = (float)(rand() % 101) / 100.0f;
-        B[i] = (float)(rand() % 101) / 100.0f;
+        A[i] = (float)(rand() % 101) / 100.0;
+        B[i] = (float)(rand() % 101) / 100.0;
     }
 
 	float cResult = 0.0f; //sDot in C kernel

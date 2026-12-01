@@ -1,7 +1,7 @@
 ; Yuan Miguel A. Panlilio - LBYARCH S30G
 
 section .data
-    sDot    dd 0.0              ; memory variable for the result (4-byte float)
+    sDot    dd 0.0              ; memory variable for the result
 
 section .text
 bits 64
@@ -27,3 +27,4 @@ asmDotProduct:
     movss   [sDot], xmm0    ; store the result in sDot
     movss   xmm0, [sDot] 
     ret
+

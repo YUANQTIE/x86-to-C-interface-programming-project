@@ -1,0 +1,9 @@
+﻿  main.c
+C:\Users\Yuan\Documents\SCHOOL\1ST TERM 2026-2027\LBYARCH\x86-to-C-interface-programming-project\main.c(32,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+C:\Users\Yuan\Documents\SCHOOL\1ST TERM 2026-2027\LBYARCH\x86-to-C-interface-programming-project\main.c(33,38): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
+  Generating code
+  2 of 12 functions (16.7%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    0 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  Dot Product.vcxproj -> C:\Users\Yuan\Documents\SCHOOL\1ST TERM 2026-2027\LBYARCH\x86-to-C-interface-programming-project\x64\Release\DotProduct.exe

@@ -1,0 +1,74 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{31CEEBCD-1B0C-4280-A14A-E2B682E61844}|Dot Product.vcxproj|C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{31CEEBCD-1B0C-4280-A14A-E2B682E61844}|Dot Product.vcxproj|solutionrelative:main.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31CEEBCD-1B0C-4280-A14A-E2B682E61844}|Dot Product.vcxproj|C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\asmDotProduct.asm||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{31CEEBCD-1B0C-4280-A14A-E2B682E61844}|Dot Product.vcxproj|solutionrelative:asmDotProduct.asm||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{31CEEBCD-1B0C-4280-A14A-E2B682E61844}|Dot Product.vcxproj|C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\cDotProduct.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{31CEEBCD-1B0C-4280-A14A-E2B682E61844}|Dot Product.vcxproj|solutionrelative:cDotProduct.c||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main.c",
+              "DocumentMoniker": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\main.c",
+              "RelativeDocumentMoniker": "main.c",
+              "ToolTip": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\main.c",
+              "RelativeToolTip": "main.c",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACAAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-12-01T10:26:58.628Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "cDotProduct.c",
+              "DocumentMoniker": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\cDotProduct.c",
+              "RelativeDocumentMoniker": "cDotProduct.c",
+              "ToolTip": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\cDotProduct.c",
+              "RelativeToolTip": "cDotProduct.c",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-12-01T10:26:57.632Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "asmDotProduct.asm",
+              "DocumentMoniker": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\asmDotProduct.asm",
+              "RelativeDocumentMoniker": "asmDotProduct.asm",
+              "ToolTip": "C:\\Users\\Yuan\\Documents\\SCHOOL\\1ST TERM 2026-2027\\LBYARCH\\x86-to-C-interface-programming-project\\asmDotProduct.asm",
+              "RelativeToolTip": "asmDotProduct.asm",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-12-01T10:26:55.724Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

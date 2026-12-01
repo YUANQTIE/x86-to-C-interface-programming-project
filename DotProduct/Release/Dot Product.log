@@ -1,0 +1,4 @@
+﻿  cDotProduct.c
+  main.c
+main.obj : error LNK2001: unresolved external symbol _asmDotProduct
+C:\Users\Yuan\Documents\SCHOOL\1ST TERM 2026-2027\LBYARCH\x86-to-C-interface-programming-project\Release\DotProduct.exe : fatal error LNK1120: 1 unresolved externals

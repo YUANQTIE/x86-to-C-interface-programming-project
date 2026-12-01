@@ -24,6 +24,7 @@
     <ProjectGuid>{31ceebcd-1b0c-4280-a14a-e2b682e61844}</ProjectGuid>
     <RootNamespace>DotProduct</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>DotProduct</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
