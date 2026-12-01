@@ -22,26 +22,22 @@
 
 Average execution time over 20 runs (ms):
 
-| Mode | n | C Kernel | x86-64 Kernel | % Difference | Speedup |
-|---|---|---|---|---|---|
-| Debug | 2^20 | 4.30 | 1.15 | 73.26% | 3.74× |
-| Debug | 2^24 | 60.05 | 15.40 | 74.35% | 3.90× |
-| Debug | 2^28 | 968.50 | 242.20 | 74.99% | 4.00× |
-| Release | 2^20 | 1.10 | 1.05 | 4.55% | 1.05× |
-| Release | 2^24 | 15.75 | 15.50 | 1.59% | 1.02× |
-| Release | 2^28 | 268.90 | 243.40 | 9.48% | 1.10× |
+| Mode | n | C Kernel (ms) | x86-64 Kernel (ms) | % Difference |
+|---|---|---|---|---|
+| Debug | 2^20 | 4.30 | 1.15 | 115.60% |
+| Debug | 2^24 | 60.05 | 15.40 | 118.36% |
+| Debug | 2^28 | 968.50 | 242.20 | 119.98% |
+| Release | 2^20 | 1.10 | 1.05 | 4.65% |
+| Release | 2^24 | 15.75 | 15.50 | 1.60% |
+| Release | 2^28 | 268.90 | 243.40 | 9.96% |
 
-*% Difference = (C − x86-64) / C × 100, i.e., how much less time the x86-64 kernel took than the C kernel.*
+*% Difference = (C − x86-64) / ((C + x86-64) / 2) × 100*
 
 ## Analysis
 
-**Debug mode.** The x86-64 kernel was consistently about 73–75% faster than the C kernel, around 4× faster across all input sizes. In Debug mode, the compiler disables optimization, so the C loop reloads the sum and the loop index from memory on every pass through the loop. The x86-64 kernel keeps the running sum in XMM0 and the pointers and counter in registers, so each pass through the loop only performs two loads, one multiply, one add, and the loop control.
+**Debug mode.** 
 
-**Release mode.** The gap mostly disappears (1.6–9.5%). With optimization enabled, the compiler produces a C loop that is very similar to the hand-written scalar SIMD loop (`movss`/`mulss`/`addss`), so both kernels run at almost the same speed. The x86-64 kernel's times are almost identical in Debug and Release, because NASM assembles it the same way regardless of build mode. Only the C kernel benefits from compiler optimization. The larger 9.48% gap at 2^28 comes from the C kernel's first few runs (401, 332, 345, 372, 289 ms), which ran first and likely paid a one-time warm-up cost. After that, it ran at about 238–248 ms, the same as the x86-64 kernel.
-
-**Scaling.** Execution time grows roughly 16× when n grows 16× (2^20 → 2^24 → 2^28), showing linear O(n) behavior for both kernels.
-
-**Timer resolution.** Timing uses `clock()`, which on Windows has a resolution of 1 ms. At 2^20, a single run takes only about 1–4 ms, so individual run times are coarse, and the 20-run average is the more reliable figure.
+**Release mode.** 
 
 ## Correctness Check
 
@@ -49,7 +45,6 @@ The result of the x86-64 kernel is compared with the C kernel using a relative t
 
 `|cResult − asmResult| ≤ 1e-6 × |cResult|`
 
-A relative tolerance is used instead of a fixed one because floating-point rounding error grows with the size of the values being compared, so the tolerance should scale with the result (Squassabia, 2000). The value 1e-6 leaves a safe margin above normal rounding error while still catching real errors, such as a wrong loop count or reading the wrong array. In all test cases, the difference was exactly 0, because both kernels perform the same single-precision operations in the same order.
 
 **Note on 2^28.** Both kernels return sdot = 16,777,216, which is exactly 2^24. This is a limitation of single-precision `float`, which has a 24-bit mantissa. Once the running sum reaches 2^24, adding a product smaller than 1.0 rounds away to nothing, so the sum stops growing. Both kernels hit this limit in the same way, so the results still match.
 
