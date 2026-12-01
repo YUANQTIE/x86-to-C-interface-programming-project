@@ -1,5 +1,7 @@
 # x86-to-C-interface-programming-project
 
+This project implements a dot product kernel, sdot = Σ A[i] × B[i], in both C and x86-64 assembly, using single-precision floating-point vectors. The x86-64 kernel is written using scalar SIMD registers and instructions, and is called from a C program through the Windows x64 calling convention. Both kernels are timed at vector sizes of 2^20, 2^24, and 2^28 in Debug and Release mode, and their outputs are compared to check the correctness of the x86-64 implementation.
+
 ## DEBUG MODE 
 
 | # of Inputs | 1st 5 Elements | C Kernel | x86-64 Kernel | Correctness Check |
