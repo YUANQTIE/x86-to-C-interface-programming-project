@@ -31,7 +31,7 @@ Average execution time over 20 runs (ms):
 | Release | 2^24 | 15.75 | 15.50 | 1.60% |
 | Release | 2^28 | 268.90 | 243.40 | 9.96% |
 
-*% Difference = (C − x86-64) / ((C + x86-64) / 2) × 100*
+*% Difference = |C − x86-64| / ((C + x86-64) / 2) × 100*
 
 ## Analysis
 
